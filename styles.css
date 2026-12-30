@@ -247,3 +247,13 @@ p { margin: 0; }
   .sig-line { transform-origin: left center; animation: stretch 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.4s both; }
   @keyframes stretch { from { transform: translateY(-50%) scaleX(0); } to { transform: translateY(-50%) scaleX(1); } }
 }
+
+/* Phones: tighter spacing up top so "Learn more" sits on the first screen. */
+@media (max-width: 639px) {
+  .page { padding-top: 1.75rem; }
+  .label { margin-top: 2rem; }
+  .headline { margin-top: 1rem; }
+  .about { margin-top: 1.5rem; }
+  .about p + p { margin-top: 0.75rem; }
+  .cta { margin-top: 1.75rem; }
+}
