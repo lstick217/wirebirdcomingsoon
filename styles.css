@@ -1,0 +1,249 @@
+/* Wirebird Coaching: coming soon page. Colours and type match the main site. */
+:root {
+  --concrete: #d9d5cc;
+  --paper: #efece6;
+  --graphite: #22211e;
+  --graphite-soft: #3a3935;
+  --steel: #566673;
+  --amber: #f0a20b;
+  --amber-deep: #d98f00;
+  --tone: #c9b79a;
+  --display: 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--concrete);
+  color: var(--graphite);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.page {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 1.5rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 640px) { .page { padding: 3.5rem 2rem 2rem; } }
+@media (min-width: 1024px) { .page { padding: 4rem 4rem 2rem; } }
+
+.grid { display: grid; gap: 3rem; flex: 1; align-items: center; }
+@media (min-width: 960px) {
+  .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4.5rem; }
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  margin: 0;
+  display: inline-flex;
+  flex-direction: column;
+  padding-top: 0.86em;
+  font-size: clamp(2.6rem, 7vw, 3.6rem);
+  font-weight: inherit;
+}
+.logo-word { position: relative; display: block; }
+.logo-letters {
+  display: block;
+  margin-right: -0.08em;
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+.logo-line {
+  position: absolute;
+  left: -7%;
+  width: 107%;
+  bottom: calc(100% - 0.0855em);
+  overflow: visible;
+  pointer-events: none;
+}
+.logo-line path { fill: var(--amber); }
+.logo-sub {
+  margin-top: 0.2424em;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.3758em;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ---------- Copy ---------- */
+.label {
+  margin-top: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pulse {
+  position: relative;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 1.5px var(--graphite);
+}
+
+.headline {
+  margin-top: 1.25rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.headline span { display: block; }
+.headline em { font-style: normal; color: var(--steel); }
+
+.about { margin-top: 2rem; max-width: 36rem; color: rgba(34, 33, 30, 0.85); }
+.about p + p { margin-top: 1rem; }
+.about .strong { color: var(--graphite); font-weight: 500; }
+
+.offerings {
+  list-style: none;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(34, 33, 30, 0.3);
+  max-width: 36rem;
+}
+.offerings li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(34, 33, 30, 0.3);
+  font-weight: 500;
+}
+@media (min-width: 640px) {
+  .offerings li { grid-template-columns: 12.5rem 1fr; align-items: baseline; gap: 1rem; }
+}
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.cta { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.6rem;
+  background: var(--amber);
+  color: var(--graphite);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.btn svg { transition: transform 0.2s ease; }
+.btn:hover { background: var(--amber-deep); }
+.btn:hover svg { transform: translateX(4px); }
+.btn:focus-visible { outline: 2px solid var(--graphite); outline-offset: 3px; }
+.cta-note { max-width: 19rem; font-size: 0.9375rem; line-height: 1.5; color: rgba(34, 33, 30, 0.75); }
+
+/* ---------- Photo ---------- */
+.photo { position: relative; margin: 0; max-width: 30rem; width: 100%; justify-self: center; }
+.frame { position: relative; display: block; }
+.photo .toned { position: relative; display: block; aspect-ratio: 6 / 7; overflow: hidden; background: rgba(34, 33, 30, 0.1); }
+.photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(1.05); }
+.photo .toned::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tone);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.crop { position: absolute; width: 16px; height: 16px; border-color: var(--graphite); border-style: solid; border-width: 0; z-index: 1; }
+.crop.tl { top: -8px; left: -8px; border-top-width: 2px; border-left-width: 2px; }
+.crop.tr { top: -8px; right: -8px; border-top-width: 2px; border-right-width: 2px; }
+.crop.bl { bottom: -8px; left: -8px; border-bottom-width: 2px; border-left-width: 2px; }
+.crop.br { bottom: -8px; right: -8px; border-bottom-width: 2px; border-right-width: 2px; }
+.photo figcaption {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.photo figcaption b { font-weight: 500; }
+.photo figcaption span { border-top: 1px solid var(--steel); padding-top: 0.6rem; }
+
+/* ---------- Signature line + footer ---------- */
+.signature { position: relative; height: 1rem; margin: 3.5rem calc(50% - 50vw) 0; }
+.sig-line { position: absolute; left: 0; right: 0; top: 50%; height: 2px; transform: translateY(-50%); background: var(--graphite); }
+.sig-dot {
+  position: absolute; left: 50%; top: 50%;
+  width: 0.75rem; height: 0.75rem; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--amber);
+  box-shadow: 0 0 0 7px var(--concrete);
+}
+.footer {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+  color: rgba(34, 33, 30, 0.7);
+}
+.mono { font-family: var(--mono); font-size: 0.8125rem; }
+
+/* ---------- Motion (only when the visitor hasn't asked for less) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* The bird line draws in from left to right, like the wire being strung. */
+  .logo-line { clip-path: inset(0 100% 0 0); animation: draw 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.35s forwards; }
+  @keyframes draw { to { clip-path: inset(0 -2% 0 0); } }
+
+  /* A slow pulse on the "coming soon" marker. */
+  .pulse::after {
+    content: '';
+    position: absolute; inset: -1.5px;
+    border-radius: 50%;
+    border: 1.5px solid var(--amber);
+    animation: ping 2.4s ease-out 1.6s infinite;
+  }
+  @keyframes ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.6); opacity: 0; } }
+
+  .sig-line { transform-origin: left center; animation: stretch 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.4s both; }
+  @keyframes stretch { from { transform: translateY(-50%) scaleX(0); } to { transform: translateY(-50%) scaleX(1); } }
+}
